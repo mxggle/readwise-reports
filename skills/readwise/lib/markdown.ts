@@ -11,7 +11,7 @@ function itemBlock(item: ClassifiedItem, index: number) {
     `- **动作**：\`${item.action}\``,
     `- **分数**：${item.score}/100`,
     `- **作者**：${item.author || "Unknown"}`,
-    `- **链接**：${item.url ? `[Reader / Source](${item.url})` : "无"}`,
+    `- **链接**：${item.url || item.sourceUrl ? `[Reader / Source](${item.url || item.sourceUrl})` : "无"}`,
   ].join("\n");
 
   if (item.aiAnalysis) {
@@ -34,7 +34,7 @@ function compactSummary(value: string, maxLength = 160): string {
 function skimBlock(item: ClassifiedItem) {
   const summary = compactSummary(item.aiAnalysis?.synopsis || item.summary || item.text);
   return [
-    `- **[${item.topic}] [${item.title}](${item.url || "#"})**：${item.reason}`,
+    `- **[${item.topic}] [${item.title}](${item.url || item.sourceUrl || "#"})**：${item.reason}`,
     summary ? `\n  > ${summary}` : "",
   ].filter(Boolean).join("\n");
 }
@@ -64,6 +64,9 @@ export function renderDaily(data: ReportData) {
   const skim = data.items.filter((i) => i.action === "SKIM").slice(0, 5);
   const save = data.items.filter((i) => i.action === "SAVE").slice(0, 5);
   const ignored = data.items.filter((i) => i.action === "IGNORE");
+  const featured = new Set([...read, ...skim, ...save]);
+  const overflow = data.items.filter((item) => item.action !== "IGNORE" && !featured.has(item));
+  const degraded = data.aiStatus === "partial" || data.aiStatus === "failed";
   const topActionItem = read[0] || skim[0] || save[0];
   const byTopic = data.items.reduce<Record<string, number>>((acc, i) => {
     acc[i.topic] = (acc[i.topic] || 0) + 1;
@@ -76,6 +79,8 @@ export function renderDaily(data: ReportData) {
 title: Readwise Daily Report ${data.date}
 date: ${data.date}
 summary: "${safeSummary}"
+aiStatus: ${data.aiStatus ?? "ok"}
+degraded: ${degraded}
 tags:
   - Readwise
   - Daily
@@ -83,6 +88,7 @@ tags:
 
 # Readwise Daily｜${data.date}
 
+${degraded ? `> ⚠️ AI 处理未完成（${data.aiStatus}）。未生成分析的条目显示来源摘要；分类和分数为本地规则结果。条目保留供重试。\n> ${(data.aiWarnings ?? []).join("；")}\n` : ""}
 !!! summary "今日结论"
 ${indentAdmonition(data.aiSummary)}
 
@@ -118,11 +124,15 @@ ${skim.length ? skim.map(skimBlock).join("\n") : "无。\n"}
 
 ## 适合保存，暂不深读
 
-${save.length ? save.map((i) => `- **[${i.topic}] [${i.title}](${i.url || "#"})**：${i.reason}`).join("\n") : "无。\n"}
+${save.length ? save.map((i) => `- **[${i.topic}] [${i.title}](${i.url || i.sourceUrl || "#"})**：${i.reason}`).join("\n") : "无。\n"}
+
+## 更多阅读条目
+
+${overflow.length ? overflow.map((i) => `- **[${i.action}][${i.topic}] [${i.title}](${i.url || i.sourceUrl || "#"})**：${i.reason}`).join("\n") : "无。\n"}
 
 ## 跳过
 
-${ignored.length ? ignored.slice(0, 8).map((i) => `- ${i.title}：${i.reason}`).join("\n") : "无。\n"}
+${ignored.length ? ignored.map((i) => `- [${i.title}](${i.url || i.sourceUrl || "#"})：${i.reason}`).join("\n") : "无。\n"}
 
 ## 高频关键词
 

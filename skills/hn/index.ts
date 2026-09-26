@@ -8,28 +8,33 @@ export default async function run(ctx: SkillContext): Promise<SkillResult> {
 
   log.info(`Generating ${config.title} for ${date} (last ${lookbackHours}h, top ${maxItems})...`);
 
-  const { markdown, stats, topArticles, freshItems } = await runDigest({ ai, log, store, lookbackHours, maxItems, date });
+  const { markdown, stats, topArticles, freshItems, raw } = await runDigest({ ai, log, store, lookbackHours, maxItems, date });
 
+  await writer.writeRaw(raw);
   const outputPath = await writer.writeReport(markdown);
   log.info(`Wrote ${outputPath}`);
 
   // Record only the articles that made it into the report (runDigest already
   // narrows freshItems to the selected set), and only after the report is written
   // so a failed run doesn't silently mark items as seen. No-op in dry-run.
-  await store.markProcessed(freshItems);
-  if (ctx.dryRun) {
+  if (stats.aiStatus === "ok") await store.markProcessed(freshItems);
+  if (stats.aiStatus !== "ok") {
+    log.warn("AI processing incomplete; entries remain eligible for retry within the source lookback window.");
+  } else if (ctx.dryRun) {
     log.info("Dry run: dedup state was not updated.");
   } else {
     log.info(`Recorded ${freshItems.length} processed items; ${stats.skippedCount} skipped (cross-day).`);
   }
 
   if (stats.aiStatus !== "ok") {
-    log.warn(`AI scoring ${stats.aiStatus} — report marked as degraded.`);
+    log.warn(`AI processing ${stats.aiStatus} — report marked as degraded.`);
   }
 
   const notifications = buildNotifications(config.notification?.channels ?? [], config.title, date, topArticles, publicSiteUrl, config.id, stats.aiStatus);
 
   return {
+    status: stats.selectedCount === 0 ? "empty" : stats.aiStatus,
+    warnings: stats.warnings,
     itemsProcessed: freshItems.length,
     itemsSkipped: stats.skippedCount,
     outputPath,
@@ -53,9 +58,9 @@ function buildNotifications(
     : "No standout articles today.";
   const warning =
     aiStatus === "failed"
-      ? "⚠️ Degraded: AI scoring failed — rankings are placeholder defaults.\n\n"
+      ? "⚠️ Degraded: AI processing failed — report contains source excerpts and placeholder rankings.\n\n"
       : aiStatus === "partial"
-        ? "⚠️ Partial: some AI scoring failed — rankings may be unreliable.\n\n"
+        ? "⚠️ Partial: some AI scores, summaries or highlights are unavailable.\n\n"
         : "";
   const titleSuffix = aiStatus !== "ok" ? " ⚠️" : "";
   const url = publicSiteUrl ? `${publicSiteUrl}/${skillId}/${date}/` : undefined;

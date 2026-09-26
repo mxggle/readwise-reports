@@ -5,7 +5,8 @@ import type { AiStatus, CategoryId, ScoredArticle } from "./types.js";
 // Visualization Helpers
 // ============================================================================
 
-function humanizeTime(pubDate: Date): string {
+function humanizeTime(pubDate: Date | null): string {
+  if (pubDate === null) return "Publication date unknown";
   const diffMs = Date.now() - pubDate.getTime();
   const diffMins = Math.floor(diffMs / 60_000);
   const diffHours = Math.floor(diffMs / 3_600_000);
@@ -112,6 +113,7 @@ export interface DigestStats {
   hours: number;
   dateStr: string;
   aiStatus: AiStatus;
+  warnings?: string[];
 }
 
 export function generateDigestReport(articles: ScoredArticle[], highlights: string, stats: DigestStats): string {
@@ -120,6 +122,7 @@ export function generateDigestReport(articles: ScoredArticle[], highlights: stri
   const fmFields = [
     `title: AI Blog Daily Digest ${stats.dateStr}`,
     `date: ${stats.dateStr}`,
+    `aiStatus: ${stats.aiStatus}`,
     summaryLine ? `summary: "${summaryLine}"` : "",
     degraded ? `degraded: true` : "",
   ].filter(Boolean);
@@ -132,11 +135,14 @@ export function generateDigestReport(articles: ScoredArticle[], highlights: stri
   if (degraded) {
     const detail =
       stats.aiStatus === "failed"
-        ? "AI scoring failed for every batch — rankings and categories below are placeholder defaults, not AI-judged."
-        : "AI scoring failed for some batches — a subset of rankings and categories below are placeholder defaults.";
-    report += `> ⚠️ **Degraded run.** ${detail}\n\n`;
+        ? "All requested AI work failed. Entries use source excerpts and placeholder rankings."
+        : "Some requested AI work failed. Incomplete scores, summaries or highlights are labelled below.";
+    report += `> ⚠️ **Degraded run.** ${detail} Entries remain eligible for retry within the source lookback window.\n`;
+    for (const warning of stats.warnings ?? []) report += `> ${warning}\n`;
+    report += "\n";
   }
-  report += `> From ${stats.totalFeeds} top tech blogs (curated by Karpathy), AI-selected Top ${articles.length}\n\n`;
+  const unranked = articles.every((article) => article.scoreStatus === "fallback");
+  report += `> From ${stats.totalFeeds} top tech blogs (curated by Karpathy), ${unranked ? `${articles.length} entries by publication date; AI ranking unavailable` : degraded ? `${articles.length} selected entries with incomplete AI processing` : `AI-selected Top ${articles.length}`}\n\n`;
 
   if (highlights) {
     report += `## 📝 Today's Highlights\n\n`;
@@ -145,7 +151,7 @@ export function generateDigestReport(articles: ScoredArticle[], highlights: stri
   }
 
   if (articles.length >= 3) {
-    report += `## 🏆 Must Read\n\n`;
+    report += degraded ? "## Selected articles — review required\n\n" : "## 🏆 Must Read\n\n";
     for (let i = 0; i < Math.min(3, articles.length); i++) {
       const a = articles[i];
       const medal = ["🥇", "🥈", "🥉"][i];
@@ -153,7 +159,7 @@ export function generateDigestReport(articles: ScoredArticle[], highlights: stri
 
       report += `${medal} **${a.title}**\n\n`;
       report += `${a.sourceName} · ${humanizeTime(a.pubDate)} · ${catMeta.emoji} ${catMeta.label}\n\n`;
-      report += `> ${a.summary}\n\n`;
+      report += `${a.summaryStatus === "fallback" ? "**Source excerpt (AI summary unavailable)**\n\n" : "**AI synopsis of feed excerpt**\n\n"}> ${a.summary}\n\n`;
       if (a.reason) {
         report += `💡 **Why it matters**: ${a.reason}\n\n`;
       }
@@ -211,8 +217,8 @@ export function generateDigestReport(articles: ScoredArticle[], highlights: stri
       const scoreTotal = a.scoreBreakdown.relevance + a.scoreBreakdown.quality + a.scoreBreakdown.timeliness;
 
       report += `### ${globalIndex}. ${a.title}\n\n`;
-      report += `[Link](${a.link}) — **${a.sourceName}** · ${humanizeTime(a.pubDate)} · ⭐ ${scoreTotal}/30\n\n`;
-      report += `> ${a.summary}\n\n`;
+      report += `[Link](${a.link}) — **${a.sourceName}** · ${humanizeTime(a.pubDate)} · ${a.scoreStatus === "fallback" ? "AI score unavailable" : `⭐ ${scoreTotal}/30`}\n\n`;
+      report += `${a.summaryStatus === "fallback" ? "**Source excerpt (AI summary unavailable)**\n\n" : "**AI synopsis of feed excerpt**\n\n"}> ${a.summary}\n\n`;
       if (a.keywords.length > 0) {
         report += `🏷️ ${a.keywords.join(", ")}\n\n`;
       }
@@ -236,7 +242,7 @@ export function generateEmptyReport(
     "---",
     `title: AI Blog Daily Digest ${dateStr}`,
     `date: ${dateStr}`,
-    'summary: "No new articles today — everything in the window was already covered."',
+    'summary: "No new articles available within the lookback window."',
     "---",
     "",
     "",
@@ -244,7 +250,7 @@ export function generateEmptyReport(
 
   let report = frontmatter;
   report += `# 📰 AI Blog Daily Digest — ${dateStr}\n\n`;
-  report += `> No new articles today. Everything within the lookback window had already been covered in earlier digests.\n\n`;
+  report += `> No new articles available within the lookback window after deduplication.\n\n`;
   report += `## 📊 Data Overview\n\n`;
   report += `| Scanned | Articles | New |\n`;
   report += `|:---:|:---:|:---:|\n`;

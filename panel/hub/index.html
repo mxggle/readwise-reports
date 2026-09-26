@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Reading Hub</title>
+    <link rel="stylesheet" href="/hub/styles.css" />
+    <meta name="panel-token" content="__PANEL_TOKEN__" />
+    <script src="/hub/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#stream">Skip to articles</a>
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar" aria-label="Reading navigation">
+        <a class="brand" href="/hub" aria-label="Reading Hub home"><span class="brand-symbol" aria-hidden="true">r<span>h</span></span><span>Reading Hub<small>A little more perspective.</small></span></a>
+        <button class="mobile-close quiet" id="close-menu" aria-label="Close navigation">×</button>
+        <p class="eyebrow sidebar-label">YOUR LIBRARY</p>
+        <nav class="main-nav" aria-label="Library views">
+          <button data-view="all" class="nav-item active" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>All subscriptions<span id="all-count" class="count"></span></button>
+          <button data-view="today" class="nav-item"><span class="nav-icon" aria-hidden="true">◷</span>Today</button>
+          <button data-view="saved" class="nav-item"><span class="nav-icon" aria-hidden="true">◇</span>Saved for later</button>
+        </nav>
+        <div class="sidebar-section-head"><p class="eyebrow">SUBSCRIPTIONS</p><button class="quiet add-source" title="Manage subscriptions" aria-label="Manage subscriptions">+</button></div>
+        <div id="source-nav" class="source-nav"><p class="sidebar-hint">Loading your sources…</p></div>
+        <button class="add-subscription add-source"><span aria-hidden="true">＋</span> Add a subscription</button>
+        <div class="sidebar-foot"><span class="local-dot" aria-hidden="true"></span><span>Your reading, kept locally.</span><a href="/" title="Open report pipeline">Report tools ↗</a></div>
+      </aside>
+      <button id="menu-scrim" class="menu-scrim" aria-label="Close navigation" hidden></button>
+      <main class="main-pane">
+        <header class="topbar"><div class="topbar-left"><button id="open-menu" class="quiet menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button><span class="section-name">THE READING ROOM</span></div><div class="topbar-actions"><span id="connection-status" class="connection">Connecting…</span><button id="refresh" class="button secondary"><span aria-hidden="true">↻</span> Refresh feeds</button></div></header>
+        <section class="page-heading"><p class="eyebrow" id="date-label"></p><div class="heading-line"><div><h1 id="view-title">All subscriptions</h1><p id="view-description">Every story from the sources you choose.</p></div><button class="button add-source heading-add">+ Add sources</button></div></section>
+        <section class="filters" aria-label="Filter articles"><label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search your library…" aria-label="Search your library" autocomplete="off" maxlength="500" /></label><label class="sr-only" for="category">Category</label><select id="category"><option value="">All categories</option></select><label class="unread-toggle"><input type="checkbox" id="unread" />Unread only</label></section>
+        <div id="refresh-result" class="refresh-result" role="status" hidden></div>
+        <div class="reading-layout">
+          <section class="stream" id="stream" tabindex="-1" aria-label="Article list"><div class="stream-head"><span id="result-count" aria-live="polite">Loading stories…</span><span>NEWEST FIRST</span></div><div id="entry-list" class="entry-list" aria-busy="true"></div><div id="pagination" class="pagination" hidden><button id="previous-page" class="button secondary">← Previous</button><span id="page-label"></span><button id="next-page" class="button secondary">Next →</button></div></section>
+          <section class="reader" id="reader" aria-label="Article reader"><div id="reader-placeholder" class="reader-placeholder"><span class="reader-art" aria-hidden="true">&amp;</span><p class="eyebrow">MAKE ROOM FOR A GOOD READ</p><h2>A wider world.<br>A quieter place to read.</h2><p>Choose a story from your library.<br>Stay curious. Take your time.</p><div class="reader-rule"></div><span class="reader-note">Your subscriptions. Your pace.</span></div><div id="reader-content" hidden></div></section>
+        </div>
+      </main>
+    </div>
+    <dialog id="sources-dialog" aria-labelledby="sources-title">
+      <header class="dialog-head"><div><p class="eyebrow">CURATE YOUR PERSPECTIVE</p><h2 id="sources-title">Your subscriptions</h2></div><button id="close-sources" class="quiet close-button" aria-label="Close subscriptions">×</button></header>
+      <div class="dialog-tabs" role="tablist" aria-label="Subscription tools"><button id="tab-manage" role="tab" aria-selected="true" aria-controls="pane-manage" data-pane="manage">My sources <span id="source-count"></span></button><button id="tab-discover" role="tab" aria-selected="false" aria-controls="pane-discover" data-pane="discover">Discover &amp; add</button><button id="tab-import" role="tab" aria-selected="false" aria-controls="pane-import" data-pane="import">Import OPML</button></div>
+      <div class="dialog-body">
+        <section id="pane-manage" role="tabpanel" aria-labelledby="tab-manage"><p class="section-help">Choose your sources and categories. Pausing a feed keeps its articles in your library.</p><div id="manage-list"></div></section>
+        <section id="pane-discover" role="tabpanel" aria-labelledby="tab-discover" hidden><form id="add-form" class="add-form"><h3>Bring a source you love</h3><label>RSS or Atom feed URL<input id="feed-url" type="url" placeholder="https://example.com/feed.xml" required /></label><div class="form-columns"><label>Name <span class="optional">optional</span><input id="feed-title" placeholder="Defaults to the website name" maxlength="200" /></label><label>Category <span class="optional">optional</span><input id="feed-category" placeholder="e.g. Culture & life" maxlength="100" list="category-options" /></label></div><div class="form-bottom"><p id="add-error" class="form-error" role="alert" hidden></p><button id="add-submit" class="button" type="submit">Add subscription</button></div></form><div class="catalog-heading"><p class="eyebrow">EXPAND YOUR HORIZONS</p><h3>A few places to begin</h3><p>World news, science, culture, and ideas. Add only what interests you.</p></div><div id="catalog" class="catalog-grid"></div></section>
+        <section id="pane-import" role="tabpanel" aria-labelledby="tab-import" hidden><h3>Bring your subscriptions with you</h3><p class="section-help">Export an OPML file from another reader, then choose the file or paste its contents below. Existing feeds are kept; duplicate URLs are skipped.</p><form id="import-form"><label class="file-label">Choose an OPML file<input id="opml-file" type="file" accept=".opml,.xml,text/xml,application/xml,text/x-opml" /></label><label>Or paste OPML<textarea id="opml-text" rows="8" placeholder="<?xml version=&quot;1.0&quot;?>…" spellcheck="false" required></textarea></label><div class="form-bottom"><p class="section-help">Imports subscriptions only, not reading history.</p><button id="import-submit" class="button" type="submit">Import subscriptions</button></div></form><div id="import-result" class="import-result" role="status" hidden></div></section>
+      </div>
+    </dialog>
+    <datalist id="category-options"></datalist>
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  </body>
+</html>

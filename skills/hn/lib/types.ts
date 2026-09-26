@@ -6,7 +6,7 @@ import type { DedupItem } from "../../_sdk/index.js";
 
 export type CategoryId = "ai-ml" | "security" | "engineering" | "tools" | "opinion" | "other";
 
-/** Health of AI scoring: ok = all batches scored, partial = some failed, failed = all fell back to defaults. */
+/** Health across all requested AI work, including scoring, summaries and highlights. */
 export type AiStatus = "ok" | "partial" | "failed";
 
 /** Classify AI scoring health from per-batch failure counts. */
@@ -28,7 +28,8 @@ export const CATEGORY_META: Record<CategoryId, { emoji: string; label: string }>
 export interface Article {
   title: string;
   link: string;
-  pubDate: Date;
+  /** Null means the feed did not supply a valid date, never an epoch placeholder. */
+  pubDate: Date | null;
   description: string;
   sourceName: string;
   sourceUrl: string;
@@ -64,4 +65,6 @@ export interface ScoredArticle extends Article {
   keywords: string[];
   summary: string;
   reason: string;
+  scoreStatus?: "ok" | "fallback";
+  summaryStatus?: "ok" | "fallback";
 }

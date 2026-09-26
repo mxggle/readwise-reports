@@ -42,4 +42,6 @@ export type ReportData = {
   items: ClassifiedItem[];
   keywords: string[];
   aiSummary: string;
+  aiStatus?: "ok" | "partial" | "failed";
+  aiWarnings?: string[];
 };

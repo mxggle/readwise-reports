@@ -1,8 +1,52 @@
 # readwise-reports
 
-A local-first, AI-powered daily report system built on a pluggable **Skill** architecture.
-Each data source (Readwise, HackerNews, …) is an isolated Skill that fetches, processes, and
-publishes its own report. The Kernel wires everything together.
+A local-first personal RSS reading hub and daily report system. The hub retains feed entries
+and reading state independently of AI. Pluggable **Skills** continue to generate the existing
+Readwise, curated technology blog, Japanese learning and GitHub reports.
+
+## Reading Hub
+
+Requires Node.js 22.13+ (built-in SQLite) and pnpm.
+
+```bash
+pnpm install
+pnpm hub
+```
+
+Open **http://127.0.0.1:4319/hub**. The existing skill management panel is available at `/`.
+No AI key or Readwise account is needed to read RSS.
+
+1. Open **Subscriptions** and choose sources from the starter catalog, add a public RSS/Atom
+   URL, or import an OPML file from another reader. Importing reports invalid feeds individually.
+2. Refresh to collect feed entries. Browse All subscriptions, Today or Saved; filter by source,
+   category or unread status, and search original content including Chinese/Japanese text.
+3. Open an entry to read its available feed text, save it, or return it to unread. State persists
+   across refreshes and restarts. The original link remains available for full articles.
+
+The starter catalog covers world/Japan news, culture, science, ideas and personal development.
+Starting the server does not subscribe to anything automatically. Disabling a subscription stops
+refreshing it and preserves its entries. Fetch failures are shown per source; previous entries
+remain available, and repeated fetches preserve reading state without duplicating entries.
+
+The MVP displays plain feed-provided text. An excerpt is labelled as an excerpt; even a content
+field may be publisher-truncated. It does not scrape full articles, bypass paywalls, automatically
+enrich entries with AI, or connect to X. RSS/Atom sources supplied by RSSHub can be added when
+they are publicly reachable; private network URLs and credentials embedded in URLs are rejected.
+There is no unattended polling yet: use Refresh while reading.
+
+To bring the existing curated technology blog list into the hub, export it and select the
+resulting file in the OPML importer. This leaves the existing digest configuration unchanged:
+
+```bash
+pnpm --silent hub:legacy-opml > generated/legacy-blogs.opml
+```
+
+Private data lives in `generated/reading-hub.sqlite` (override with `READING_HUB_DB`). It is
+git-ignored and separate from the legacy dedup database and published Markdown reports. Stop
+the server before copying the database and any adjacent journal files for a consistent backup;
+restore to the configured path while the server is stopped. This local hub is not part of
+GitHub Pages and does not provide cross-device synchronization. The service binds only to
+127.0.0.1; do not expose the skill administration server to the internet.
 
 ---
 
@@ -112,6 +156,7 @@ AI_MODE=api
 
 | Command | What it does |
 |---|---|
+| `pnpm hub` | Start the local reading hub at `/hub` and skill panel at `/` |
 | `pnpm generate` | Run all enabled skills for today |
 | `pnpm generate --skill readwise` | Run one specific skill |
 | `pnpm generate --dry-run` | Run end-to-end but write nothing to disk (no report, no raw snapshot, no dedup update) |
@@ -272,6 +317,6 @@ sequenceDiagram
 
 - **Discord is an inbox, not a knowledge base.** Notifications are short summaries with a link.
 - **Markdown is the long-term asset.** Reports are plain files — grep-able, diff-able, migratable.
-- **SQLite holds automation state only.** Report content stays in files.
+- **SQLite retains the private reading collection.** Hub entries and read/save state live in a separate local database; report content stays in Markdown files.
 - **Skills are portable.** Each one is a self-contained plugin with no cross-skill dependencies.
 - **Keep it small and stable.** Automation should not become a second job.

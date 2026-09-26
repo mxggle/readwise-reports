@@ -28,6 +28,16 @@ export const originGuard: MiddlewareHandler = async (c, next) => {
     if (!oh || !LOCAL_HOSTS.has(oh)) {
       return c.json({ success: false, error: "Forbidden origin" }, 403);
     }
+    // A different localhost port is a different application, not a trusted origin.
+    const hostHeader = c.req.header("host");
+    if (hostHeader && new URL(origin).host !== hostHeader) {
+      return c.json({ success: false, error: "Forbidden origin" }, 403);
+    }
+  }
+  const topLevelNavigation = c.req.method === "GET" && c.req.header("sec-fetch-mode") === "navigate"
+    && c.req.header("sec-fetch-dest") === "document";
+  if (c.req.header("sec-fetch-site") === "cross-site" && !topLevelNavigation) {
+    return c.json({ success: false, error: "Forbidden cross-site request" }, 403);
   }
   await next();
 };

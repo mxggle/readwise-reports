@@ -8,7 +8,7 @@ import type { Article } from "./types.js";
 const FEED_FETCH_TIMEOUT_MS = 15_000;
 const FEED_CONCURRENCY = 10;
 
-// 90 RSS feeds from Hacker News Popularity Contest 2025 (curated by Karpathy)
+// 92 RSS feeds from Hacker News Popularity Contest 2025 (curated by Karpathy)
 export const RSS_FEEDS: Array<{ name: string; xmlUrl: string; htmlUrl: string }> = [
   { name: "simonwillison.net", xmlUrl: "https://simonwillison.net/atom/everything/", htmlUrl: "https://simonwillison.net" },
   { name: "jeffgeerling.com", xmlUrl: "https://www.jeffgeerling.com/blog.xml", htmlUrl: "https://jeffgeerling.com" },
@@ -153,6 +153,17 @@ function getAttrValue(xml: string, tagName: string, attrName: string): string {
   return match?.[1] || "";
 }
 
+function atomArticleLink(xml: string): string {
+  const links = [...xml.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => ({
+    href: getAttrValue(tag, "link", "href"),
+    rel: getAttrValue(tag, "link", "rel").toLowerCase(),
+  }));
+  // Inspect attributes independently: href may precede rel and use either quote style.
+  const link = links.find((link) => link.rel === "alternate" && link.href)
+    ?? links.find((link) => !link.rel && link.href);
+  return (link?.href ?? "").replace(/&amp;/g, "&");
+}
+
 function parseDate(dateStr: string): Date | null {
   if (!dateStr) return null;
 
@@ -180,10 +191,7 @@ export function parseRSSItems(xml: string): Array<{ title: string; link: string;
       const entryXml = entryMatch[1];
       const title = stripHtml(getTagContent(entryXml, "title"));
 
-      let link = getAttrValue(entryXml, 'link[^>]*rel="alternate"', "href");
-      if (!link) {
-        link = getAttrValue(entryXml, "link", "href");
-      }
+      const link = atomArticleLink(entryXml);
 
       const pubDate = getTagContent(entryXml, "published") || getTagContent(entryXml, "updated");
 
@@ -245,7 +253,7 @@ async function fetchFeed(
     return items.map((item) => ({
       title: item.title,
       link: item.link,
-      pubDate: parseDate(item.pubDate) || new Date(0),
+      pubDate: parseDate(item.pubDate),
       description: item.description,
       sourceName: feed.name,
       sourceUrl: feed.htmlUrl,

@@ -113,7 +113,10 @@ for (let i = 0; i < toRun.length; i += concurrency) {
     const entry = batch[j];
     if (r.status === "fulfilled") {
       const { result } = r.value;
-      console.log(`[${entry.manifest.id}] -> ${result.itemsProcessed} processed, ${result.itemsSkipped} skipped` + (result.outputPath ? `, output: ${result.outputPath}` : ""));
+      const status = result.status ?? (result.itemsProcessed ? "ok" : "empty");
+      console.log(`[${entry.manifest.id}] ${status} -> ${result.itemsProcessed} processed, ${result.itemsSkipped} skipped` + (result.outputPath ? `, output: ${result.outputPath}` : ""));
+      for (const warning of result.warnings ?? []) console.warn(`[${entry.manifest.id}] ${warning}`);
+      if (status === "partial" || status === "failed") failed++;
     } else {
       failed++;
       console.error(`[${entry.manifest.id}] FAILED:`, r.reason instanceof Error ? r.reason.message : r.reason);

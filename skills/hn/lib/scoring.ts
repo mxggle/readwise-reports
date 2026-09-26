@@ -6,29 +6,46 @@ const MAX_CONCURRENT_GEMINI = 2;
 
 const VALID_CATEGORIES = new Set<string>(["ai-ml", "security", "engineering", "tools", "opinion", "other"]);
 
-interface GeminiScoringResult {
-  results: Array<{
-    index: number;
-    relevance: number;
-    quality: number;
-    timeliness: number;
-    category: string;
-    keywords: string[];
-  }>;
-}
-
-interface GeminiSummaryResult {
-  results: Array<{
-    index: number;
-    summary: string;
-    reason: string;
-  }>;
-}
-
 export interface ScoringOutcome {
   scores: Map<number, { relevance: number; quality: number; timeliness: number; category: CategoryId; keywords: string[] }>;
   totalBatches: number;
   failedBatches: number;
+  /** Counts only validated unique scores; defaults never count as successful AI output. */
+  completedItems: number;
+  totalItems: number;
+}
+
+export interface SummaryOutcome {
+  summaries: Map<number, { summary: string; reason: string }>;
+  completedItems: number;
+  totalItems: number;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function resultEntries(parsed: unknown): unknown[] {
+  if (!isRecord(parsed) || !Array.isArray(parsed.results)) throw new Error("Missing AI results array");
+  return parsed.results;
+}
+
+/** Duplicate and foreign indexes must not overwrite legitimate rows or inflate coverage. */
+function uniqueExpectedEntries(entries: unknown[], expected: Set<number>): Record<string, unknown>[] {
+  const counts = new Map<number, number>();
+  for (const row of entries) {
+    if (isRecord(row) && Number.isInteger(row.index)) {
+      const index = row.index as number;
+      counts.set(index, (counts.get(index) ?? 0) + 1);
+    }
+  }
+  return entries.filter((row): row is Record<string, unknown> =>
+    isRecord(row) && typeof row.index === "number" && expected.has(row.index) && counts.get(row.index) === 1,
+  );
+}
+
+function validScore(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && Number.isInteger(value) && value >= 1 && value <= 10;
 }
 
 function parseJsonResponse<T>(text: string): T {
@@ -132,27 +149,29 @@ export async function scoreArticlesWithAI(articles: Article[], ai: AIClient, log
       try {
         const prompt = buildScoringPrompt(batch);
         const responseText = await ai.complete(prompt, { temperature: 0.3 });
-        const parsed = parseJsonResponse<GeminiScoringResult>(responseText);
-
-        if (parsed.results && Array.isArray(parsed.results)) {
-          for (const result of parsed.results) {
-            const clamp = (v: number) => Math.min(10, Math.max(1, Math.round(v)));
-            const cat = (VALID_CATEGORIES.has(result.category) ? result.category : "other") as CategoryId;
-            allScores.set(result.index, {
-              relevance: clamp(result.relevance),
-              quality: clamp(result.quality),
-              timeliness: clamp(result.timeliness),
-              category: cat,
-              keywords: Array.isArray(result.keywords) ? result.keywords.slice(0, 4) : [],
-            });
-          }
+        const parsed = parseJsonResponse<unknown>(responseText);
+        const rows = uniqueExpectedEntries(resultEntries(parsed), new Set(batch.map((item) => item.index)));
+        let completed = 0;
+        for (const result of rows) {
+          if (!validScore(result.relevance) || !validScore(result.quality) || !validScore(result.timeliness)
+            || typeof result.category !== "string" || !VALID_CATEGORIES.has(result.category)
+            || !Array.isArray(result.keywords) || !result.keywords.every((word) => typeof word === "string" && word.trim().length > 0)) continue;
+          allScores.set(result.index as number, {
+            relevance: result.relevance,
+            quality: result.quality,
+            timeliness: result.timeliness,
+            category: result.category as CategoryId,
+            keywords: (result.keywords as string[]).slice(0, 4),
+          });
+          completed++;
+        }
+        if (completed < batch.length) {
+          failedBatches++;
+          log.warn(`Scoring batch incomplete: ${completed}/${batch.length} valid unique scores`);
         }
       } catch (error) {
         failedBatches++;
         log.warn(`Scoring batch failed: ${error instanceof Error ? error.message : String(error)}`);
-        for (const item of batch) {
-          allScores.set(item.index, { relevance: 5, quality: 5, timeliness: 5, category: "other", keywords: [] });
-        }
       }
     });
 
@@ -160,7 +179,7 @@ export async function scoreArticlesWithAI(articles: Article[], ai: AIClient, log
     log.info(`Scoring progress: ${Math.min(i + MAX_CONCURRENT_GEMINI, batches.length)}/${batches.length} batches`);
   }
 
-  return { scores: allScores, totalBatches: batches.length, failedBatches };
+  return { scores: allScores, totalBatches: batches.length, failedBatches, completedItems: allScores.size, totalItems: articles.length };
 }
 
 // ============================================================================
@@ -176,7 +195,9 @@ function buildSummaryPrompt(
 
   return `You are a technical content summarization expert. For each of the following articles, please provide:
 
-1. **Summary** (summary): A structured summary of 4-6 sentences that allows readers to understand the core content without clicking the original link. Include:
+Only feed excerpts are supplied; the full article has not been fetched. Use only facts stated in the excerpt. Never invent details, numbers, conclusions, or claims from the title or URL. If context is short, write a short excerpt-based synopsis and explicitly state its limits.
+
+1. **Summary** (summary): A concise summary supported by the available excerpt. Include only when supported:
    - The core problem or topic discussed (1 sentence)
    - Key arguments, technical solutions, or findings (2-3 sentences)
    - Conclusion or core point of the author (1 sentence)
@@ -209,7 +230,7 @@ export async function summarizeArticles(
   articles: Array<Article & { index: number }>,
   ai: AIClient,
   log: Logger,
-): Promise<Map<number, { summary: string; reason: string }>> {
+): Promise<SummaryOutcome> {
   const summaries = new Map<number, { summary: string; reason: string }>();
 
   const indexed = articles.map((a) => ({
@@ -230,21 +251,18 @@ export async function summarizeArticles(
       try {
         const prompt = buildSummaryPrompt(batch);
         const responseText = await ai.complete(prompt, { temperature: 0.3 });
-        const parsed = parseJsonResponse<GeminiSummaryResult>(responseText);
-
-        if (parsed.results && Array.isArray(parsed.results)) {
-          for (const result of parsed.results) {
-            summaries.set(result.index, {
-              summary: result.summary || "",
-              reason: result.reason || "",
-            });
-          }
+        const parsed = parseJsonResponse<unknown>(responseText);
+        const rows = uniqueExpectedEntries(resultEntries(parsed), new Set(batch.map((item) => item.index)));
+        let completed = 0;
+        for (const result of rows) {
+          if (typeof result.summary !== "string" || !result.summary.trim()
+            || typeof result.reason !== "string" || !result.reason.trim()) continue;
+          summaries.set(result.index as number, { summary: result.summary.trim(), reason: result.reason.trim() });
+          completed++;
         }
+        if (completed < batch.length) log.warn(`Summary batch incomplete: ${completed}/${batch.length} valid unique summaries`);
       } catch (error) {
         log.warn(`Summary batch failed: ${error instanceof Error ? error.message : String(error)}`);
-        for (const item of batch) {
-          summaries.set(item.index, { summary: item.description.slice(0, 200), reason: "" });
-        }
       }
     });
 
@@ -252,14 +270,14 @@ export async function summarizeArticles(
     log.info(`Summary progress: ${Math.min(i + MAX_CONCURRENT_GEMINI, batches.length)}/${batches.length} batches`);
   }
 
-  return summaries;
+  return { summaries, completedItems: summaries.size, totalItems: articles.length };
 }
 
 // ============================================================================
 // AI Highlights (Today's Trends)
 // ============================================================================
 
-export async function generateHighlights(articles: ScoredArticle[], ai: AIClient, log: Logger): Promise<string> {
+export async function generateHighlights(articles: ScoredArticle[], ai: AIClient, log: Logger): Promise<{ text: string; completed: boolean }> {
   const articleList = articles
     .slice(0, 10)
     .map((a, i) => `${i + 1}. [${a.category}] ${a.title} — ${a.summary.slice(0, 100)}`)
@@ -279,9 +297,10 @@ Return only the plain text summary, no JSON, no markdown formatting.`;
 
   try {
     const text = await ai.complete(prompt, { temperature: 0.3 });
-    return text.trim();
+    if (!text.trim()) throw new Error("AI returned empty highlights");
+    return { text: text.trim(), completed: true };
   } catch (error) {
     log.warn(`Highlights generation failed: ${error instanceof Error ? error.message : String(error)}`);
-    return "";
+    return { text: "", completed: false };
   }
 }

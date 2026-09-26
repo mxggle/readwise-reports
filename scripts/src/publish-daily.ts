@@ -36,7 +36,11 @@ for (const entry of enabled) {
   console.log(`\n[publish] === ${entry.manifest.id} ===`);
   try {
     const result = await invokeSkill(entry, { date, dryRun: false });
-    console.log(`[publish] ${entry.manifest.id}: ${result.itemsProcessed} processed, ${result.itemsSkipped} skipped`);
+    console.log(`[publish] ${entry.manifest.id}: ${result.status ?? "ok"}; ${result.itemsProcessed} processed, ${result.itemsSkipped} skipped`);
+    if (result.status === "partial" || result.status === "failed") {
+      failed++;
+      console.error(`[publish] ${entry.manifest.id} needs attention: ${(result.warnings ?? []).join("; ") || result.status}`);
+    }
     if (result.notifications) notifications.push(...result.notifications);
   } catch (err) {
     failed++;

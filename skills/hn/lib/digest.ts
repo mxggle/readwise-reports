@@ -3,7 +3,7 @@ import { fetchAllFeeds, RSS_FEEDS } from "./feeds.js";
 import { generateHighlights, scoreArticlesWithAI, summarizeArticles } from "./scoring.js";
 import { generateDigestReport, generateEmptyReport } from "./render.js";
 import { computeAiStatus, toDedupable } from "./types.js";
-import type { AiStatus, CategoryId, DedupableArticle, ScoredArticle } from "./types.js";
+import type { AiStatus, Article, CategoryId, DedupableArticle, ScoredArticle } from "./types.js";
 
 // Re-exported so callers (and tests) have a single import surface for the skill.
 export { computeAiStatus } from "./types.js";
@@ -30,10 +30,12 @@ export interface RunDigestResult {
     /** Articles dropped because they were already processed on an earlier day. */
     skippedCount: number;
     aiStatus: AiStatus;
+    warnings: string[];
   };
   topArticles: Array<{ title: string; sourceName: string; link: string; category: string }>;
   /** Fresh dedup records to persist (caller marks them processed after writing the report). */
   freshItems: DedupItem[];
+  raw: { date: string; candidates: Article[]; selected: ScoredArticle[]; aiStatus: AiStatus; warnings: string[] };
 }
 
 export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
@@ -50,13 +52,12 @@ export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
 
   log.info(`Step 2/5: Filtering by time range (${lookbackHours} hours)...`);
   const cutoffTime = new Date(Date.now() - lookbackHours * 60 * 60 * 1000);
-  const recentArticles = allArticles.filter((a) => a.pubDate.getTime() > cutoffTime.getTime());
+  // Undated items remain eligible and visibly labelled; epoch substitution silently discarded them.
+  const recentArticles = allArticles.filter((a) => a.pubDate === null || a.pubDate.getTime() > cutoffTime.getTime());
+  const undatedCount = recentArticles.filter((a) => a.pubDate === null).length;
+  if (undatedCount > 0) log.warn(`${undatedCount} articles have no publication date; retaining them with date unknown.`);
 
   log.info(`Found ${recentArticles.length} articles within last ${lookbackHours} hours`);
-
-  if (recentArticles.length === 0) {
-    throw new Error(`No articles found within the last ${lookbackHours} hours.`);
-  }
 
   // Cross-day dedup: drop articles already processed on an earlier day so we
   // never re-score them. The lookback window (e.g. 48h) overlaps day to day, so
@@ -92,19 +93,19 @@ export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
         selectedCount: 0,
         skippedCount,
         aiStatus: "ok",
+        warnings: [],
       },
       topArticles: [],
       freshItems: [],
+      raw: { date, candidates: [], selected: [], aiStatus: "ok", warnings: [] },
     };
   }
 
   log.info(`Step 3/5: AI scoring ${articlesToScore.length} articles...`);
   const scoring = await scoreArticlesWithAI(articlesToScore, ai, log);
   const scores = scoring.scores;
-  const aiStatus = computeAiStatus(scoring.failedBatches, scoring.totalBatches);
-  if (aiStatus !== "ok") {
-    log.warn(`AI scoring degraded: ${scoring.failedBatches}/${scoring.totalBatches} batches failed (status: ${aiStatus})`);
-  }
+  const warnings: string[] = [];
+  if (scoring.completedItems < scoring.totalItems) warnings.push(`AI scoring completed for ${scoring.completedItems}/${scoring.totalItems} articles.`);
 
   const scoredArticles = articlesToScore.map((article, index) => {
     const score = scores.get(index) || { relevance: 5, quality: 5, timeliness: 5, category: "other" as CategoryId, keywords: [] };
@@ -112,10 +113,17 @@ export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
       ...article,
       totalScore: score.relevance + score.quality + score.timeliness,
       breakdown: score,
+      scoreStatus: scores.has(index) ? "ok" as const : "fallback" as const,
     };
   });
 
-  scoredArticles.sort((a, b) => b.totalScore - a.totalScore);
+  // Valid AI scores always rank ahead of placeholders, regardless of the score value.
+  scoredArticles.sort((a, b) =>
+    Number(b.scoreStatus === "ok") - Number(a.scoreStatus === "ok")
+    || b.totalScore - a.totalScore
+    || (b.pubDate?.getTime() ?? 0) - (a.pubDate?.getTime() ?? 0)
+    || a.link.localeCompare(b.link),
+  );
   const topArticles = scoredArticles.slice(0, maxItems);
 
   log.info(
@@ -124,7 +132,9 @@ export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
 
   log.info(`Step 4/5: Generating AI summaries...`);
   const indexedTopArticles = topArticles.map((a, i) => ({ ...a, index: i }));
-  const summaries = await summarizeArticles(indexedTopArticles, ai, log);
+  const summaryOutcome = await summarizeArticles(indexedTopArticles, ai, log);
+  const summaries = summaryOutcome.summaries;
+  if (summaryOutcome.completedItems < summaryOutcome.totalItems) warnings.push(`AI summaries completed for ${summaryOutcome.completedItems}/${summaryOutcome.totalItems} selected articles.`);
 
   const finalArticles: ScoredArticle[] = topArticles.map((a, i) => {
     const sm = summaries.get(i) || { summary: a.description.slice(0, 200), reason: "" };
@@ -145,13 +155,20 @@ export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
       keywords: a.breakdown.keywords,
       summary: sm.summary,
       reason: sm.reason,
+      scoreStatus: a.scoreStatus,
+      summaryStatus: summaries.has(i) ? "ok" : "fallback",
     };
   });
 
   log.info(`Step 5/5: Generating today's highlights...`);
   const highlights = await generateHighlights(finalArticles, ai, log);
+  if (!highlights.completed) warnings.push("AI highlights unavailable.");
+  const expected = scoring.totalItems + summaryOutcome.totalItems + 1;
+  const completed = scoring.completedItems + summaryOutcome.completedItems + Number(highlights.completed);
+  const aiStatus = computeAiStatus(expected - completed, expected);
+  for (const warning of warnings) log.warn(warning);
 
-  const markdown = generateDigestReport(finalArticles, highlights, {
+  const markdown = generateDigestReport(finalArticles, highlights.text, {
     totalFeeds: RSS_FEEDS.length,
     successFeeds: successfulSources.size,
     totalArticles: allArticles.length,
@@ -159,6 +176,7 @@ export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
     hours: lookbackHours,
     dateStr: date,
     aiStatus,
+    warnings,
   });
 
   // Persist only the articles that actually made the report. Lower-ranked items
@@ -181,6 +199,7 @@ export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
       selectedCount: finalArticles.length,
       skippedCount,
       aiStatus,
+      warnings,
     },
     topArticles: finalArticles.slice(0, 5).map((a) => ({
       title: a.title,
@@ -189,5 +208,6 @@ export async function runDigest(opts: RunDigestOpts): Promise<RunDigestResult> {
       category: a.category,
     })),
     freshItems,
+    raw: { date, candidates: articlesToScore, selected: finalArticles, aiStatus, warnings },
   };
 }

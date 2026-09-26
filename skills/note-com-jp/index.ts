@@ -45,7 +45,7 @@ export default async function run(ctx: SkillContext): Promise<SkillResult> {
   await writer.writeRaw(processed.map(({ bodyMarkdown, ...rest }) => rest));
 
   // 6. Record processed notes only after a successful write (no-op in dry-run).
-  const processedItems = selected.map(toDedupItem);
+  const processedItems = processed.filter((article) => article.aiStatus === "ok").map(toDedupItem);
   await store.markProcessed(processedItems);
   if (ctx.dryRun) {
     log.info("Dry run: dedup state was not updated.");
@@ -53,7 +53,13 @@ export default async function run(ctx: SkillContext): Promise<SkillResult> {
     log.info(`Recorded ${processedItems.length} processed notes.`);
   }
 
-  const degraded = processed.some((a) => a.aiStatus === "failed");
+  const degraded = processed.some((a) => a.aiStatus !== "ok");
+  const status = processed.length === 0 ? "empty"
+    : processed.every((a) => a.aiStatus === "failed") ? "failed"
+    : degraded ? "partial" : "ok";
+  const warnings = degraded
+    ? ["Some AI summaries or rewrites are unavailable. Incomplete articles remain eligible for retry within the source lookback window."]
+    : [];
   const notifications = buildNotifications(
     config.notification?.channels ?? [],
     config.title,
@@ -65,6 +71,8 @@ export default async function run(ctx: SkillContext): Promise<SkillResult> {
   );
 
   return {
+    status,
+    warnings,
     itemsProcessed: processed.length,
     itemsSkipped: skipped.length,
     outputPath,

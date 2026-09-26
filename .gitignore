@@ -7,6 +7,7 @@ generated/raw/*
 !generated/raw/.gitkeep
 generated/*.sqlite
 generated/*.sqlite-*
+generated/*.opml
 generated/agent-tasks/
 generated/agent-results/
 generated/panel-runs/

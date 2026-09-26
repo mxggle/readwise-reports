@@ -33,6 +33,16 @@ function makeReport(items: ClassifiedItem[]): ReportData {
 }
 
 describe("renderDaily", () => {
+  it("keeps every READ, SKIM, SAVE and IGNORE entry visibly linked beyond display limits", () => {
+    const items = (["READ", "SKIM", "SAVE", "IGNORE"] as const).flatMap((action) =>
+      Array.from({ length: 12 }, (_, index) => makeItem({
+        id: `${action}-${index}`, title: `${action} article ${index}`, action, url: `https://example.com/${action}/${index}`,
+      })),
+    );
+    const markdown = renderDaily(makeReport(items));
+    for (const item of items) expect(markdown).toContain(`](${item.url})`);
+    expect(markdown).toContain("## 更多阅读条目");
+  });
   it("numbers READ items starting from 1", () => {
     const markdown = renderDaily(
       makeReport([

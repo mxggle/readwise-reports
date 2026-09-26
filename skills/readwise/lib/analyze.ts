@@ -14,15 +14,21 @@ type RawEntry = {
   verdict: string;
 };
 
+export interface AnalysisOutcome {
+  items: ClassifiedItem[];
+  total: number;
+  completed: number;
+}
+
 export async function analyzeItems(
   ctx: SkillContext,
   items: ClassifiedItem[],
   lang: string,
-): Promise<ClassifiedItem[]> {
+): Promise<AnalysisOutcome> {
   const toAnalyze = items
     .filter((i) => i.action === "READ" || i.action === "SKIM")
     .slice(0, 8);
-  if (toAnalyze.length === 0) return items;
+  if (toAnalyze.length === 0) return { items, total: 0, completed: 0 };
 
   try {
     const template = await readFile(
@@ -38,7 +44,7 @@ export async function analyzeItems(
 
     const prompt = template.replace("{{articles}}", articlesText);
     const raw = await ctx.ai.complete(prompt, { temperature: 0.2, maxTokens: 4000 });
-    const entries = parseEntries(raw);
+    const entries = parseEntries(raw, toAnalyze.length);
 
     if (entries.length === 0) {
       ctx.log.warn(`Per-article analysis: AI returned no parseable entries (${raw.length} chars) — skipping enrichment.`);
@@ -54,22 +60,27 @@ export async function analyzeItems(
       toAnalyze.map((item, idx) => [item.id, analysisMap.get(idx)!]).filter(([, v]) => v != null) as [string, ArticleAnalysis][],
     );
 
-    return items.map((item) => {
+    const enrichedItems = items.map((item) => {
       const analysis = enriched.get(item.id);
       return analysis ? { ...item, aiAnalysis: analysis } : item;
     });
+    return { items: enrichedItems, total: toAnalyze.length, completed: entries.length };
   } catch (err) {
     ctx.log.warn(`Per-article analysis failed: ${err instanceof Error ? err.message : String(err)}`);
-    return items;
+    return { items, total: toAnalyze.length, completed: 0 };
   }
 }
 
-function parseEntries(raw: string): RawEntry[] {
+function parseEntries(raw: string, expected: number): RawEntry[] {
   const cleaned = raw.replace(/^```(?:json)?\s*/m, "").replace(/\s*```\s*$/m, "").trim();
   try {
     const parsed: unknown = JSON.parse(cleaned);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(isRawEntry);
+    const entries = parsed.filter(isRawEntry).filter((entry) => entry.idx >= 0 && entry.idx < expected);
+    // A duplicate index is ambiguous; neither result should count as successful coverage.
+    const counts = new Map<number, number>();
+    for (const entry of entries) counts.set(entry.idx, (counts.get(entry.idx) ?? 0) + 1);
+    return entries.filter((entry) => counts.get(entry.idx) === 1);
   } catch {
     return [];
   }
@@ -79,10 +90,10 @@ function isRawEntry(v: unknown): v is RawEntry {
   if (typeof v !== "object" || v === null) return false;
   const r = v as Record<string, unknown>;
   return (
-    typeof r.idx === "number" &&
-    typeof r.synopsis === "string" &&
-    Array.isArray(r.keyPoints) &&
-    Array.isArray(r.novelAngles) &&
-    typeof r.verdict === "string"
+    Number.isInteger(r.idx) &&
+    typeof r.synopsis === "string" && r.synopsis.trim().length > 0 &&
+    Array.isArray(r.keyPoints) && r.keyPoints.length > 0 && r.keyPoints.every((p) => typeof p === "string" && p.trim().length > 0) &&
+    Array.isArray(r.novelAngles) && r.novelAngles.every((p) => typeof p === "string" && p.trim().length > 0) &&
+    typeof r.verdict === "string" && r.verdict.trim().length > 0
   );
 }

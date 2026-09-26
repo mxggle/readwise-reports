@@ -134,6 +134,9 @@ export interface NotificationPayload {
 }
 
 export interface SkillResult {
+  /** Omitted by legacy skills. Partial/failed means output needs attention, even if written. */
+  status?: "empty" | "ok" | "partial" | "failed";
+  warnings?: string[];
   itemsProcessed: number;
   itemsSkipped: number;
   outputPath?: string;

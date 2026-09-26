@@ -31,7 +31,7 @@ export default async function run(ctx: SkillContext): Promise<SkillResult> {
   const { fresh, skipped } = await store.filterUnprocessed(deduped);
   if (fresh.length === 0) {
     log.info(`Fetched ${deduped.length} unique items; no new reportable content after dedup.`);
-    return { itemsProcessed: 0, itemsSkipped: 0 };
+    return { status: "empty", itemsProcessed: 0, itemsSkipped: skipped.length };
   }
 
   const classified = classify(fresh);
@@ -41,10 +41,17 @@ export default async function run(ctx: SkillContext): Promise<SkillResult> {
   // analysis, summarize writes the day's conclusion. summarize reads only base
   // classified fields (topic/action/title/summary/text), not aiAnalysis, so it
   // runs against `classified` in parallel with analysis instead of waiting on it.
-  const [items, aiSummary] = await Promise.all([
+  const [analysis, summary] = await Promise.all([
     analyzeItems(ctx, classified, lang),
     summarize(ctx, classified, lang, log),
   ]);
+  const items = analysis.items;
+  const completed = analysis.completed + Number(summary.completed);
+  const expected = analysis.total + Number(summary.attempted);
+  const aiStatus = completed === expected ? "ok" : completed === 0 ? "failed" : "partial";
+  const warnings: string[] = [];
+  if (analysis.completed < analysis.total) warnings.push(`Article analysis completed for ${analysis.completed}/${analysis.total} requested items.`);
+  if (summary.attempted && !summary.completed) warnings.push("Daily AI summary unavailable; showing a source-based fallback.");
 
   const data: ReportData = {
     date,
@@ -54,23 +61,29 @@ export default async function run(ctx: SkillContext): Promise<SkillResult> {
     windowEnd,
     items,
     keywords: keywords(items),
-    aiSummary,
+    aiSummary: summary.text,
+    aiStatus,
+    aiWarnings: warnings,
   };
 
   await writer.writeRaw(data);
   const outputPath = await writer.writeReport(renderDaily(data));
   log.info(`Wrote ${outputPath}`);
 
-  await store.markProcessed(fresh);
-  if (ctx.dryRun) {
+  if (aiStatus === "ok") await store.markProcessed(fresh);
+  if (aiStatus !== "ok") {
+    log.warn("AI processing incomplete; items remain eligible for retry within the source lookback window.");
+  } else if (ctx.dryRun) {
     log.info("Dry run: dedup state was not updated.");
   } else {
     log.info(`Recorded ${fresh.length} processed items.`);
   }
 
-  const notifications = buildNotifications(ctx, items, data.keywords);
+  const notifications = buildNotifications(ctx, items, data.keywords, aiStatus);
 
   return {
+    status: aiStatus,
+    warnings,
     itemsProcessed: fresh.length,
     itemsSkipped: skipped.length,
     outputPath,
@@ -78,39 +91,40 @@ export default async function run(ctx: SkillContext): Promise<SkillResult> {
   };
 }
 
-function buildNotifications(ctx: SkillContext, items: ClassifiedItem[], keywordsList: string[]) {
+function buildNotifications(ctx: SkillContext, items: ClassifiedItem[], keywordsList: string[], status: "ok" | "partial" | "failed") {
   const channels = ctx.config.notification?.channels ?? [];
   if (channels.length === 0) return undefined;
 
   const top = items.filter((i) => i.action === "READ").slice(0, 3);
   const body = [
+    ...(status === "ok" ? [] : [`⚠️ AI ${status}: report contains fallback content and needs retry.`]),
     `${items.length} 条内容，${top.length} 条优先读。`,
     top[0] ? `Top 1：${top[0].title}` : "今天没有明显 S 级内容。",
     `关键词：${keywordsList.slice(0, 5).join(" / ") || "暂无"}`,
   ].join("\n");
   const url = ctx.publicSiteUrl ? `${ctx.publicSiteUrl}/${ctx.config.id}/${ctx.date}/` : undefined;
-  const title = `${ctx.config.title} Daily｜${ctx.date}`;
+  const title = `${ctx.config.title} Daily｜${ctx.date}${status === "ok" ? "" : " ⚠️"}`;
   return channels.map((channel) => ({ channel, title, body, url }));
 }
 
-async function summarize(ctx: SkillContext, items: ClassifiedItem[], lang: string, log: SkillContext["log"]): Promise<string> {
+async function summarize(ctx: SkillContext, items: ClassifiedItem[], lang: string, log: SkillContext["log"]): Promise<{ text: string; attempted: boolean; completed: boolean }> {
   const top = items.filter((i) => i.action !== "IGNORE").slice(0, 8);
-  if (top.length === 0) return fallback(top);
+  if (top.length === 0) return { text: "本次内容已完整列出，暂无优先阅读推荐。", attempted: false, completed: false };
 
   try {
     const template = await readFile(path.join(__dirname, "prompts", `summary.${lang}.md`), "utf8");
     const itemsText = top.map((i, idx) => `${idx + 1}. [${i.topic}][${i.action}] ${i.title}\n${i.summary || i.text.slice(0, 500)}`).join("\n\n");
     const prompt = template.replace("{{items}}", itemsText);
     const text = await ctx.ai.complete(prompt, { temperature: 0.3 });
-    return text || fallback(top);
+    if (!text.trim()) throw new Error("AI returned an empty summary");
+    return { text: text.trim(), attempted: true, completed: true };
   } catch (err) {
     log.warn(`AI summary failed, using fallback: ${err instanceof Error ? err.message : String(err)}`);
-    return fallback(top);
+    return { text: fallback(top), attempted: true, completed: false };
   }
 }
 
 function fallback(items: ClassifiedItem[]): string {
   const topics = [...new Set(items.map((i) => i.topic))].join("、") || "阅读";
-  const first = items[0]?.title || "暂无高质量内容";
-  return `今天的高价值内容集中在 ${topics}。最值得优先处理的是《${first}》。整体建议是少追新闻，多沉淀能服务求职、英语/日语学习和 AI 工程实践的材料。今天只做一件事：读完 Top 1，并写下一个可执行行动。`;
+  return `AI 总结暂不可用。以下为本地规则分类和来源摘录，涉及 ${topics}。请根据原文判断阅读价值；本次内容已完整保留在报告中。`;
 }

@@ -1,7 +1,7 @@
 {
   "id": "hn",
-  "title": "HackerNews",
-  "description": "Daily digest of top tech blog articles aggregated from 90 RSS feeds (curated 2025 list).",
+  "title": "Curated Tech Blogs",
+  "description": "Daily digest of tech blog articles aggregated from 92 RSS feeds (curated 2025 list).",
   "enabled": true,
   "ai": {
     "mode": "auto",

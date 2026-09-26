@@ -276,3 +276,20 @@ channel name to the relevant `skill.json` files.
 | `generated/readwise-processed.sqlite` | Dedup SQLite database |
 | `generated/agent-tasks/` | Agent-mode task queue |
 | `generated/agent-results/` | Agent-mode result drop zone |
+
+## Local Reading Hub
+
+The reading hub is separate from report skills: `scripts/src/hub/` owns RSS/Atom ingestion,
+sources, entries and read/save state; `panel/hub/` provides the reader at `/hub` on the existing
+local server. Run `pnpm hub`. Its database is `READING_HUB_DB` or
+`generated/reading-hub.sqlite`, separate from the legacy processed-item database.
+
+- Persist every identifiable feed entry before any optional future AI processing.
+- Preserve read/save state on refresh; pausing a source never deletes entries.
+- Keep private hub data out of `docs/`, notifications and public report publishing.
+- Keep remote content inert: text rendering and HTTP(S) links only in this MVP.
+- Use the guarded public-network transport for feeds, including every redirect. Tests inject
+  a fetcher and a temporary database; never use the real library for fixture tests.
+- Existing report skills may return `status: empty | ok | partial | failed` and `warnings`.
+  CLI/publishing must surface partial/failed results rather than treating a written report
+  as proof that AI completed successfully.
