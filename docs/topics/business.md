@@ -2,6 +2,12 @@
 
 最近 Readwise 日报中归入 **Business** 的条目。
 
+## 2026-12
+
+### 2026-12-17
+
+- [Fiat EV for €9990](https://read.readwise.io/read/01m9z5syv67y194vj25n248fdf)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 未来特定场景可能有用</small>
+
 ## 2026-10
 
 ### 2026-10-16

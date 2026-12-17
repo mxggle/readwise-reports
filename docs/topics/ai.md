@@ -2,6 +2,18 @@
 
 最近 Readwise 日报中归入 **AI** 的条目。
 
+## 2026-12
+
+### 2026-12-17
+
+- [ElevenLabs 发布 Eleven Dubbing v2.5，支持歌曲配音并覆盖 90 多种语言](https://read.readwise.io/read/01ma0106c5nqgqd6jbdavdcph7)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 有信息量，但不用深读</small>
+- [Missouri governor declares state of emergency over escalating cyber threats](https://read.readwise.io/read/01ma05a8nnyqx8xn4ae5mtb9p1)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 有信息量，但不用深读</small>
+- [OpenAI: Dynamic Weird Machine Programming](https://read.readwise.io/read/01m9zqkkg8eyz7h6n9kjz8ne7v)<br><small class="rw-item-meta">`READ` · 94/100 · [日报](../readwise/2026-12-17.md) · 和长期目标强相关，值得完整读</small>
+- [Redis confirms breach: 8.4 MB of backups from 26 customer databases taken](https://read.readwise.io/read/01ma058dh5behm50b5534gqqxn)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 有信息量，但不用深读</small>
+- [Statular (YC S23) Is Hiring a Founding Engineer](https://read.readwise.io/read/01m9zx3cwz40bzx8f30ysn2t5w)<br><small class="rw-item-meta">`READ` · 94/100 · [日报](../readwise/2026-12-17.md) · 和长期目标强相关，值得完整读</small>
+- [Understanding the limits of Python function inspection](https://read.readwise.io/read/01m9ya5fvf32secndp7bt6q61d)<br><small class="rw-item-meta">`READ` · 92/100 · [日报](../readwise/2026-12-17.md) · 和长期目标强相关，值得完整读</small>
+- [You won't find me on LinkedIn anymore](https://read.readwise.io/read/01ma041nf44cmqsxvfjt7zx9k6)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 有信息量，但不用深读</small>
+
 ## 2026-10
 
 ### 2026-10-26

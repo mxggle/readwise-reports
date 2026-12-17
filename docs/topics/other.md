@@ -2,6 +2,13 @@
 
 最近 Readwise 日报中归入 **Other** 的条目。
 
+## 2026-12
+
+### 2026-12-17
+
+- [Panel Cutout Dimensions for USB, RJ45, M12, DB9 and XLR Connectors](https://read.readwise.io/read/01m9yx08v7rjc8enxctjheerq4)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 未来特定场景可能有用</small>
+- [实测分享 GPT-6.3 Astra 的 5 种多模态玩法，从笔迹还原到自动配音](https://read.readwise.io/read/01m9y9p3541ze8w9w6e20821yh)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 未来特定场景可能有用</small>
+
 ## 2026-10
 
 ### 2026-10-26

@@ -44,6 +44,11 @@ nav:
   - Dashboard: index.md
   - GitHub Trends:
       - github-trends/index.md
+      - 2026-12:
+          - 2026-12-17: github-trends/2026-12-17.md
+      - 2026-11:
+          - 2026-11-19: github-trends/2026-11-19.md
+          - 2026-11-04: github-trends/2026-11-04.md
       - 2026-10:
           - 2026-10-26: github-trends/2026-10-26.md
           - 2026-10-17: github-trends/2026-10-17.md
@@ -157,6 +162,8 @@ nav:
           - 2026-05-31: github-trends/2026-05-31.md
   - HackerNews:
       - hn/index.md
+      - 2026-12:
+          - 2026-12-17: hn/2026-12-17.md
       - 2026-10:
           - 2026-10-26: hn/2026-10-26.md
           - 2026-10-17: hn/2026-10-17.md
@@ -262,6 +269,8 @@ nav:
           - 2026-05-28: hn/2026-05-28.md
   - note AI（日本語）:
       - note-com-jp/index.md
+      - 2026-12:
+          - 2026-12-17: note-com-jp/2026-12-17.md
       - 2026-10:
           - 2026-10-26: note-com-jp/2026-10-26.md
           - 2026-10-17: note-com-jp/2026-10-17.md
@@ -364,6 +373,8 @@ nav:
           - 2026-05-31: note-com-jp/2026-05-31.md
   - Readwise:
       - readwise/index.md
+      - 2026-12:
+          - 2026-12-17: readwise/2026-12-17.md
       - 2026-10:
           - 2026-10-26: readwise/2026-10-26.md
           - 2026-10-17: readwise/2026-10-17.md

@@ -2,6 +2,13 @@
 
 最近 Readwise 日报中归入 **Programming** 的条目。
 
+## 2026-12
+
+### 2026-12-17
+
+- [TrueVault (YC W14) Is Hiring an AE and a Customer Success Engineer](https://read.readwise.io/read/01m9zbpx24byhtjfgwdc9eh1cd)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 未来特定场景可能有用</small>
+- [What Happened to 3dfx](https://read.readwise.io/read/01m9zp60a2cpmg2jpv9d1r09hz)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 未来特定场景可能有用</small>
+
 ## 2026-10
 
 ### 2026-10-17

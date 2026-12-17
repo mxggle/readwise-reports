@@ -2,6 +2,12 @@
 
 最近 Readwise 日报中归入 **Japanese** 的条目。
 
+## 2026-12
+
+### 2026-12-17
+
+- [The End of Anna's Archive](https://read.readwise.io/read/01ma058dde89y2qryz93j3c6ps)<br><small class="rw-item-meta">[日报](../readwise/2026-12-17.md) · 有信息量，但不用深读</small>
+
 ## 2026-08
 
 ### 2026-08-30
