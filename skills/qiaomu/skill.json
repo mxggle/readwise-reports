@@ -1,0 +1,12 @@
+{
+  "id": "qiaomu",
+  "title": "乔木源集合",
+  "description": "Direct publisher RSS/Atom feeds discovered from QMReader's source registry. Local source catalog, original links, no aggregator API or AI processing.",
+  "enabled": true,
+  "schedule": { "cron": "0 22 * * *", "timezone": "Asia/Tokyo", "lookbackHours": 48 },
+  "output": { "navSection": "Reading", "icon": "🌳" },
+  "env": { "required": [] },
+  "dedup": { "enabled": true, "keyField": "id" },
+  "digest": { "maxItems": 100 },
+  "notification": { "channels": [] }
+}

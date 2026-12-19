@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "discoveredAt": "2026-09-26T14:31:03.722Z",
+  "sources": [
+    {
+      "id": "sspai",
+      "name": "少数派 sspai",
+      "siteUrl": "https://sspai.com/",
+      "feedUrls": [
+        "https://sspai.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:36:33.098Z",
+        "status": "ok",
+        "items": 10
+      },
+      "discoveryUrl": "https://sspai.com/post/24194"
+    },
+    {
+      "id": "v2ex",
+      "name": "V2EX",
+      "siteUrl": "https://v2ex.com/",
+      "feedUrls": [
+        "https://v2ex.com/feed/tab/tech.xml"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:35.375Z",
+        "status": "ok",
+        "items": 50
+      }
+    },
+    {
+      "id": "36kr",
+      "name": "36kr",
+      "siteUrl": "https://36kr.com/",
+      "feedUrls": [
+        "https://36kr.com/feed"
+      ],
+      "enabled": false,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:37.535Z",
+        "status": "unavailable",
+        "items": 0,
+        "error": "XML declarations with entities are not supported"
+      }
+    },
+    {
+      "id": "infoq",
+      "name": "InfoQ 中文",
+      "siteUrl": "https://infoq.cn/",
+      "feedUrls": [
+        "https://www.infoq.cn/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:39.954Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "solidot",
+      "name": "Solidot",
+      "siteUrl": "https://solidot.org/",
+      "feedUrls": [
+        "https://www.solidot.org/index.rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:38.608Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "huxiu",
+      "name": "虎嗅",
+      "siteUrl": "https://huxiu.com/",
+      "feedUrls": [
+        "https://www.huxiu.com/rss/0.xml"
+      ],
+      "enabled": false,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:55.185Z",
+        "status": "unavailable",
+        "items": 0,
+        "error": "The operation was aborted due to timeout"
+      }
+    },
+    {
+      "id": "geekpark",
+      "name": "极客公园",
+      "siteUrl": "https://geekpark.net/",
+      "feedUrls": [],
+      "enabled": false,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:55.191Z",
+        "status": "no-native-feed",
+        "items": 0,
+        "error": "No native RSS/Atom feed configured"
+      }
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "siteUrl": "https://ithome.com/",
+      "feedUrls": [
+        "https://www.ithome.com/rss/"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:59.013Z",
+        "status": "ok",
+        "items": 60
+      }
+    },
+    {
+      "id": "oschina",
+      "name": "开源中国",
+      "siteUrl": "https://oschina.net/",
+      "feedUrls": [
+        "https://www.oschina.net/news/rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:57.531Z",
+        "status": "ok",
+        "items": 50
+      }
+    },
+    {
+      "id": "ifanr",
+      "name": "爱范儿",
+      "siteUrl": "https://ifanr.com/",
+      "feedUrls": [
+        "https://www.ifanr.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:55.919Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch",
+      "siteUrl": "https://techcrunch.com/",
+      "feedUrls": [
+        "https://techcrunch.com/feed/"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:55.576Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "cnblogs",
+      "name": "博客园",
+      "siteUrl": "https://cnblogs.com/",
+      "feedUrls": [
+        "https://feed.cnblogs.com/blog/sitehome/rss",
+        "http://feed.cnblogs.com/blog/sitehome/rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:57.842Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "theverge",
+      "name": "The Verge",
+      "siteUrl": "https://theverge.com/",
+      "feedUrls": [
+        "https://www.theverge.com/rss/index.xml"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:59.220Z",
+        "status": "ok",
+        "items": 10
+      }
+    },
+    {
+      "id": "wired",
+      "name": "WIRED",
+      "siteUrl": "https://wired.com/",
+      "feedUrls": [
+        "https://www.wired.com/feed/rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:59.100Z",
+        "status": "ok",
+        "items": 50
+      }
+    },
+    {
+      "id": "cnbeta",
+      "name": "cnBeta.COM",
+      "siteUrl": "https://cnbeta.com.tw/",
+      "feedUrls": [
+        "https://www.cnbeta.com.tw/backend.php"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:31:03.211Z",
+        "status": "ok",
+        "items": 150
+      }
+    },
+    {
+      "id": "baoyu",
+      "name": "宝玉的分享",
+      "siteUrl": "https://baoyu.io/",
+      "feedUrls": [
+        "https://s.baoyu.io/feed.xml"
+      ],
+      "enabled": true,
+      "reference": "https://app.folo.is/share/feeds/41342818708527117",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:59.856Z",
+        "status": "ok",
+        "items": 50
+      }
+    },
+    {
+      "id": "ruanyifeng",
+      "name": "阮一峰的网络日志",
+      "siteUrl": "http://www.ruanyifeng.com/blog/",
+      "feedUrls": [
+        "http://feeds.feedburner.com/ruanyifeng"
+      ],
+      "enabled": true,
+      "reference": "https://app.folo.is/share/feeds/59403591690626048",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:59.739Z",
+        "status": "ok",
+        "items": 6
+      }
+    },
+    {
+      "id": "xueqiu",
+      "name": "今日话题 - 雪球",
+      "siteUrl": "http://xueqiu.com/hots/topic",
+      "feedUrls": [
+        "https://www.xueqiu.com/hots/topic/rss"
+      ],
+      "enabled": true,
+      "reference": "https://app.folo.is/share/feeds/54737464287253561",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:59.729Z",
+        "status": "ok",
+        "items": 4
+      }
+    },
+    {
+      "id": "ahead-of-ai",
+      "name": "Ahead of AI",
+      "siteUrl": "https://magazine.sebastianraschka.com/",
+      "feedUrls": [
+        "https://magazine.sebastianraschka.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://app.folo.is/share/feeds/41795937307751506",
+      "verification": {
+        "checkedAt": "2026-09-26T14:31:03.652Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "last-week-in-ai",
+      "name": "Last Week in AI",
+      "siteUrl": "https://lastweekin.ai/",
+      "feedUrls": [
+        "https://lastweekin.ai/feed"
+      ],
+      "enabled": true,
+      "reference": "https://app.folo.is/share/feeds/55984129917681716",
+      "verification": {
+        "checkedAt": "2026-09-26T14:31:03.306Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "hackernews",
+      "name": "Hacker News",
+      "siteUrl": "https://news.ycombinator.com/",
+      "feedUrls": [
+        "https://news.ycombinator.com/rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/RSSNext/Folo/blob/f7f2368bbd1a6328653bc871e45c8d2e3af03af9/apps/landing/public/discover-sources.json",
+      "verification": {
+        "checkedAt": "2026-09-26T14:31:03.722Z",
+        "status": "ok",
+        "items": 30
+      }
+    }
+  ]
+}

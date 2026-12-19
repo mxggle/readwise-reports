@@ -1,8 +1,15 @@
 # readwise-reports
 
 A local-first, AI-powered daily report system built on a pluggable **Skill** architecture.
-Each data source (Readwise, HackerNews, …) is an isolated Skill that fetches, processes, and
+Each data source (Readwise, HackerNews, Qiaomu RSS, Folo, …) is an isolated Skill that fetches, processes, and
 publishes its own report. The Kernel wires everything together.
+
+The `qiaomu` and `folo` Skills are independent collections of original RSS/Atom
+sources discovered through those readers. Each loads a local `sources.json` and
+fetches directly from the publishers, without calling QMReader/Folo APIs at runtime.
+They produce original-link reading lists without AI calls, scoring, translation,
+summaries, API keys, or login.
+See [Qiaomu configuration](skills/qiaomu/README.md) and [Folo configuration](skills/folo/README.md).
 
 ---
 
@@ -91,7 +98,8 @@ DISCORD_WEBHOOK_URL=...
 # Published site URL (used in notification links)
 PUBLIC_SITE_URL=https://<user>.github.io/readwise-reports
 
-# AI providers — at least one required when any skill resolves to API mode.
+# AI providers — at least one required when a skill calls AI in API mode.
+# Original-link skills (qiaomu and folo) do not call AI in any mode.
 # Preferred provider is set per-skill in skill.json; it falls back to any other
 # provider that has a key.
 OPENAI_API_KEY=...
@@ -114,6 +122,8 @@ AI_MODE=api
 |---|---|
 | `pnpm generate` | Run all enabled skills for today |
 | `pnpm generate --skill readwise` | Run one specific skill |
+| `pnpm generate --skill qiaomu` | Read original RSS/Atom feeds in the Qiaomu source collection |
+| `pnpm generate --skill folo` | Read original RSS/Atom feeds in the Folo source collection |
 | `pnpm generate --dry-run` | Run end-to-end but write nothing to disk (no report, no raw snapshot, no dedup update) |
 | `pnpm generate --list` | List discovered skills and their status |
 | `pnpm generate --concurrency 2` | Run up to 2 skills in parallel |

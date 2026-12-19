@@ -42,6 +42,10 @@ theme:
 
 nav:
   - Dashboard: index.md
+  - Folo 源集合:
+      - folo/index.md
+      - 2026-09:
+          - 2026-09-26: folo/2026-09-26.md
   - GitHub Trends:
       - github-trends/index.md
       - 2026-09:
@@ -313,6 +317,10 @@ nav:
           - 2026-06-01: note-com-jp/2026-06-01.md
       - 2026-05:
           - 2026-05-31: note-com-jp/2026-05-31.md
+  - 乔木源集合:
+      - qiaomu/index.md
+      - 2026-09:
+          - 2026-09-26: qiaomu/2026-09-26.md
   - Readwise:
       - readwise/index.md
       - 2026-09:

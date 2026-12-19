@@ -1,0 +1,929 @@
+{
+  "version": 1,
+  "discoveredAt": "2026-09-26T14:30:35.181Z",
+  "sources": [
+    {
+      "id": "qiaomu-blog",
+      "name": "乔木博客",
+      "siteUrl": "https://blog.qiaomu.ai",
+      "feedUrls": [
+        "https://blog.qiaomu.ai/feed.xml"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:13.774Z",
+        "status": "ok",
+        "items": 50
+      }
+    },
+    {
+      "id": "james-clear",
+      "name": "James Clear 3-2-1",
+      "siteUrl": "https://jamesclear.com/3-2-1",
+      "feedUrls": [],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:11.799Z",
+        "status": "no-native-feed",
+        "items": 0,
+        "error": "No native RSS/Atom feed configured"
+      }
+    },
+    {
+      "id": "bensbites",
+      "name": "Ben's Bites",
+      "siteUrl": "https://www.bensbites.com",
+      "feedUrls": [
+        "https://www.bensbites.com/feed",
+        "https://bensbites.beehiiv.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:12.220Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "tldrai",
+      "name": "TLDR AI",
+      "siteUrl": "https://tldr.tech/ai",
+      "feedUrls": [
+        "https://tldr.tech/api/rss/ai"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:12.378Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "importai",
+      "name": "Import AI",
+      "siteUrl": "https://importai.substack.com",
+      "feedUrls": [
+        "https://importai.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:12.240Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "nlp-elvis",
+      "name": "NLP Newsletter (Elvis)",
+      "siteUrl": "https://nlp.elvissaravia.com",
+      "feedUrls": [
+        "https://nlp.elvissaravia.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:12.377Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "interconnects",
+      "name": "Interconnects",
+      "siteUrl": "https://www.interconnects.ai",
+      "feedUrls": [
+        "https://www.interconnects.ai/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:13.898Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "waitbutwhy",
+      "name": "Wait But Why",
+      "siteUrl": "https://waitbutwhy.com",
+      "feedUrls": [
+        "https://waitbutwhy.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:14.452Z",
+        "status": "ok",
+        "items": 10
+      }
+    },
+    {
+      "id": "yuanchaofa",
+      "name": "袁超发技术博客",
+      "siteUrl": "https://yuanchaofa.com",
+      "feedUrls": [
+        "https://yuanchaofa.com/rss.xml"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:14.086Z",
+        "status": "ok",
+        "items": 10
+      }
+    },
+    {
+      "id": "igerman",
+      "name": "iGermán",
+      "siteUrl": "https://igerman.cc",
+      "feedUrls": [
+        "https://igerman.cc/rss.xml"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:15.699Z",
+        "status": "ok",
+        "items": 8
+      }
+    },
+    {
+      "id": "brainfood",
+      "name": "FS Brain Food",
+      "siteUrl": "https://fs.blog/brain-food/",
+      "feedUrls": [
+        "https://fs.blog/feed/"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:14.548Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "austinkleon",
+      "name": "Austin Kleon",
+      "siteUrl": "https://austinkleon.com",
+      "feedUrls": [
+        "https://austinkleon.substack.com/feed",
+        "https://austinkleon.com/feed/"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:14.288Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "paulgraham",
+      "name": "Paul Graham Essays",
+      "siteUrl": "https://paulgraham.com/articles.html",
+      "feedUrls": [],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:15.701Z",
+        "status": "no-native-feed",
+        "items": 0,
+        "error": "No native RSS/Atom feed configured"
+      }
+    },
+    {
+      "id": "oneusefulthing",
+      "name": "One Useful Thing",
+      "siteUrl": "https://www.oneusefulthing.org",
+      "feedUrls": [
+        "https://www.oneusefulthing.org/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:16.250Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "scotthyoung",
+      "name": "Scott H. Young",
+      "siteUrl": "https://www.scotthyoung.com/blog",
+      "feedUrls": [
+        "https://www.scotthyoung.com/blog/feed/"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:17.897Z",
+        "status": "ok",
+        "items": 10
+      }
+    },
+    {
+      "id": "readwise-wise",
+      "name": "Readwise Wise",
+      "siteUrl": "https://wise.readwise.io",
+      "feedUrls": [
+        "https://wise.readwise.io/feed/",
+        "https://wise.readwise.io/rss",
+        "https://wise.readwise.io/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:19.140Z",
+        "status": "ok",
+        "items": 162
+      }
+    },
+    {
+      "id": "whytryai",
+      "name": "Why Try AI",
+      "siteUrl": "https://www.whytryai.com",
+      "feedUrls": [
+        "https://www.whytryai.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:16.654Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "chinai",
+      "name": "ChinAI Newsletter",
+      "siteUrl": "https://chinai.substack.com",
+      "feedUrls": [
+        "https://chinai.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:16.520Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "dankoe",
+      "name": "Dan Koe Letters",
+      "siteUrl": "https://thedankoe.com/letters/",
+      "feedUrls": [
+        "https://thedankoe.com/feed/",
+        "https://letters.thedankoe.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:19.304Z",
+        "status": "ok",
+        "items": 1
+      }
+    },
+    {
+      "id": "kexuefm",
+      "name": "科学空间",
+      "siteUrl": "https://kexue.fm",
+      "feedUrls": [
+        "https://kexue.fm/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:20.320Z",
+        "status": "ok",
+        "items": 10
+      }
+    },
+    {
+      "id": "tylerfolkman",
+      "name": "Tyler Folkman",
+      "siteUrl": "https://tylerfolkman.substack.com",
+      "feedUrls": [
+        "https://tylerfolkman.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:19.329Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "superhuman_ai",
+      "name": "Superhuman AI",
+      "siteUrl": "https://www.superhuman.ai",
+      "feedUrls": [
+        "https://www.superhuman.ai/feed"
+      ],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:20.145Z",
+        "status": "unavailable",
+        "items": 0,
+        "error": "HTTP 404"
+      }
+    },
+    {
+      "id": "aibreakfast",
+      "name": "AI Breakfast",
+      "siteUrl": "https://aibreakfast.beehiiv.com",
+      "feedUrls": [
+        "https://aibreakfast.beehiiv.com/feed"
+      ],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:20.347Z",
+        "status": "unavailable",
+        "items": 0,
+        "error": "HTTP 404"
+      }
+    },
+    {
+      "id": "simonwillison",
+      "name": "Simon Willison's Weblog",
+      "siteUrl": "https://simonwillison.net",
+      "feedUrls": [
+        "https://simonwillison.net/atom/everything/"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:19.940Z",
+        "status": "ok",
+        "items": 30
+      }
+    },
+    {
+      "id": "garymarcus",
+      "name": "Gary Marcus",
+      "siteUrl": "https://garymarcus.substack.com",
+      "feedUrls": [
+        "https://garymarcus.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:20.524Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "dwarkesh",
+      "name": "Dwarkesh Patel",
+      "siteUrl": "https://www.dwarkeshpatel.com",
+      "feedUrls": [
+        "https://www.dwarkesh.com/feed",
+        "https://www.dwarkeshpatel.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:22.429Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "gwern",
+      "name": "Gwern Branwen",
+      "siteUrl": "https://gwern.net",
+      "feedUrls": [
+        "https://gwern.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:20.530Z",
+        "status": "ok",
+        "items": 14
+      }
+    },
+    {
+      "id": "geoffreylitt",
+      "name": "Geoffrey Litt",
+      "siteUrl": "https://www.geoffreylitt.com",
+      "feedUrls": [
+        "https://www.geoffreylitt.com/feed.xml"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:20.800Z",
+        "status": "ok",
+        "items": 11
+      }
+    },
+    {
+      "id": "experimental-history",
+      "name": "Experimental History",
+      "siteUrl": "https://www.experimental-history.com",
+      "feedUrls": [
+        "https://www.experimental-history.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:20.682Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "construction-physics",
+      "name": "Construction Physics",
+      "siteUrl": "https://www.construction-physics.com",
+      "feedUrls": [
+        "https://www.construction-physics.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:20.540Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "antirez",
+      "name": "antirez (Redis 作者)",
+      "siteUrl": "http://antirez.com",
+      "feedUrls": [
+        "https://antirez.com/rss",
+        "http://antirez.com/rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:26.292Z",
+        "status": "ok",
+        "items": 100
+      }
+    },
+    {
+      "id": "ds-ai-section",
+      "name": "DS AI Section",
+      "siteUrl": "https://rssdsaisection.substack.com",
+      "feedUrls": [
+        "https://rssdsaisection.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:22.642Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "theresanaiforthat",
+      "name": "There's An AI For That",
+      "siteUrl": "https://newsletter.theresanaiforthat.com",
+      "feedUrls": [
+        "https://newsletter.theresanaiforthat.com/feed"
+      ],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:22.773Z",
+        "status": "unavailable",
+        "items": 0,
+        "error": "HTTP 403"
+      }
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face Papers",
+      "siteUrl": "https://huggingface.co/papers",
+      "feedUrls": [],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:22.430Z",
+        "status": "no-native-feed",
+        "items": 0,
+        "error": "No native RSS/Atom feed configured"
+      }
+    },
+    {
+      "id": "producthunt",
+      "name": "Product Hunt",
+      "siteUrl": "https://www.producthunt.com",
+      "feedUrls": [
+        "https://www.producthunt.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:22.796Z",
+        "status": "ok",
+        "items": 50
+      }
+    },
+    {
+      "id": "github_trending",
+      "name": "GitHub Trending",
+      "siteUrl": "https://github.com/trending",
+      "feedUrls": [],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:22.430Z",
+        "status": "no-native-feed",
+        "items": 0,
+        "error": "No native RSS/Atom feed configured"
+      }
+    },
+    {
+      "id": "user-submitted",
+      "name": "读者提交",
+      "siteUrl": "https://rss.qiaomu.ai",
+      "feedUrls": [],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:26.294Z",
+        "status": "no-native-feed",
+        "items": 0,
+        "error": "No native RSS/Atom feed configured"
+      }
+    },
+    {
+      "id": "bestblogs",
+      "name": "BestBlogs.dev",
+      "siteUrl": "https://www.bestblogs.dev/articles",
+      "feedUrls": [
+        "https://www.bestblogs.dev/feeds/rss",
+        "https://api.bestblogs.dev/feeds/rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:28.092Z",
+        "status": "ok",
+        "items": 100
+      }
+    },
+    {
+      "id": "hackernews",
+      "name": "Hacker News",
+      "siteUrl": "https://news.ycombinator.com",
+      "feedUrls": [
+        "https://news.ycombinator.com/rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:26.901Z",
+        "status": "ok",
+        "items": 30
+      }
+    },
+    {
+      "id": "reddit_ai",
+      "name": "Reddit AI 社区",
+      "siteUrl": "https://www.reddit.com/r/MachineLearning+LocalLLaMA+ClaudeAI+Anthropic/",
+      "feedUrls": [
+        "https://www.reddit.com/r/MachineLearning+LocalLLaMA+ClaudeAI+Anthropic/.rss"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:27.090Z",
+        "status": "ok",
+        "items": 25
+      }
+    },
+    {
+      "id": "hackernoon-lifehacking",
+      "name": "HackerNoon Life Hacking",
+      "siteUrl": "https://hackernoon.com/c/life-hacking",
+      "feedUrls": [
+        "https://hackernoon.com/tagged/life-hacking/feed"
+      ],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:26.637Z",
+        "status": "unavailable",
+        "items": 0,
+        "error": "HTTP 403"
+      }
+    },
+    {
+      "id": "hackernoon-writing",
+      "name": "HackerNoon Writing",
+      "siteUrl": "https://hackernoon.com/c/writing",
+      "feedUrls": [
+        "https://hackernoon.com/tagged/writing/feed"
+      ],
+      "enabled": false,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:26.641Z",
+        "status": "unavailable",
+        "items": 0,
+        "error": "HTTP 403"
+      }
+    },
+    {
+      "id": "hackernoon-pm",
+      "name": "HackerNoon PM",
+      "siteUrl": "https://hackernoon.com/c/product-management",
+      "feedUrls": [
+        "https://hackernoon.com/tagged/product-management/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:28.320Z",
+        "status": "ok",
+        "items": 50
+      }
+    },
+    {
+      "id": "kdnuggets-ai",
+      "name": "KDnuggets AI",
+      "siteUrl": "https://www.kdnuggets.com",
+      "feedUrls": [
+        "https://www.kdnuggets.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:28.390Z",
+        "status": "ok",
+        "items": 10
+      }
+    },
+    {
+      "id": "lexfridman",
+      "name": "Lex Fridman Podcast",
+      "siteUrl": "https://lexfridman.com/podcast",
+      "feedUrls": [
+        "https://lexfridman.com/feed/podcast/"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:32.237Z",
+        "status": "ok",
+        "items": 503
+      }
+    },
+    {
+      "id": "latentspace",
+      "name": "Latent Space",
+      "siteUrl": "https://www.latent.space",
+      "feedUrls": [
+        "https://www.latent.space/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:29.798Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "cognitiverevolution",
+      "name": "Cognitive Revolution",
+      "siteUrl": "https://www.cognitiverevolution.ai",
+      "feedUrls": [
+        "https://feeds.megaphone.fm/RINTP3108857801"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:28.590Z",
+        "status": "ok",
+        "items": 378
+      }
+    },
+    {
+      "id": "hours80k",
+      "name": "80,000 Hours Podcast",
+      "siteUrl": "https://80000hours.org/podcast/",
+      "feedUrls": [
+        "https://feeds.transistor.fm/80000-hours-podcast"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:28.953Z",
+        "status": "ok",
+        "items": 353
+      }
+    },
+    {
+      "id": "dcthemedian",
+      "name": "DC The Median",
+      "siteUrl": "https://dcthemedian.substack.com",
+      "feedUrls": [
+        "https://dcthemedian.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:32.599Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "markmcneilly",
+      "name": "Mark McNeilly",
+      "siteUrl": "https://markmcneilly.substack.com",
+      "feedUrls": [
+        "https://markmcneilly.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:32.751Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "businessanalytics",
+      "name": "Business Analytics",
+      "siteUrl": "https://businessanalytics.substack.com",
+      "feedUrls": [
+        "https://businessanalytics.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:32.555Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "therundown",
+      "name": "The Rundown AI",
+      "siteUrl": "https://www.therundown.ai",
+      "feedUrls": [
+        "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:33.857Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "theneuron",
+      "name": "The Neuron Daily",
+      "siteUrl": "https://www.theneurondaily.com",
+      "feedUrls": [
+        "https://rss.beehiiv.com/feeds/N4eCstxvgX.xml"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:33.599Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "aileadershipedge",
+      "name": "AI Leadership Edge",
+      "siteUrl": "https://theaileadershipedge.substack.com",
+      "feedUrls": [
+        "https://theaileadershipedge.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:32.855Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "memia",
+      "name": "Memia (Ben Reid)",
+      "siteUrl": "https://memia.substack.com",
+      "feedUrls": [
+        "https://memia.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:34.786Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "ai2roi",
+      "name": "AI to ROI",
+      "siteUrl": "https://ai2roi.substack.com",
+      "feedUrls": [
+        "https://ai2roi.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:34.326Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "natesnewsletter",
+      "name": "Nate's Newsletter",
+      "siteUrl": "https://natesnewsletter.substack.com",
+      "feedUrls": [
+        "https://natesnewsletter.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:34.249Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "aichangeseverything",
+      "name": "AI Changes Everything",
+      "siteUrl": "https://patmcguinness.substack.com",
+      "feedUrls": [
+        "https://patmcguinness.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:34.259Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "shewritesai",
+      "name": "She Writes AI",
+      "siteUrl": "https://shewritesai.substack.com",
+      "feedUrls": [
+        "https://shewritesai.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:34.492Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "lolitataub",
+      "name": "Lolita Taub",
+      "siteUrl": "https://lolitataub.substack.com",
+      "feedUrls": [
+        "https://lolitataub.substack.com/feed"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:34.239Z",
+        "status": "ok",
+        "items": 20
+      }
+    },
+    {
+      "id": "aitalks",
+      "name": "AI Talks",
+      "siteUrl": "https://aitalks.blog",
+      "feedUrls": [
+        "https://aitalks.blog/feed/"
+      ],
+      "enabled": true,
+      "reference": "https://github.com/joeseesun/qmreader/blob/95efab925273924963d2fdb474a67890261402e3/lib/sources.js",
+      "verification": {
+        "checkedAt": "2026-09-26T14:30:35.181Z",
+        "status": "ok",
+        "items": 10
+      }
+    }
+  ]
+}
